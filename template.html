@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz leaderboard</title>
+<style>
+body{{background:#f1f5f6;color:#142943;font:16px/1.45 system-ui;margin:0}}
+main{{max-width:620px;margin:auto;padding:24px 14px}}
+header{{background:#122d46;color:white;padding:22px;border-radius:18px}}
+label{{color:#73e4c9;letter-spacing:2px;font-size:12px;font-weight:bold}}
+h1{{font-size:clamp(23px,6vw,34px);margin:7px 0}}
+p{{font-size:14px;margin:0;color:#d9e6ef}}
+article{{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;
+background:white;border-radius:14px;padding:13px;margin:9px 0;border:1px solid #dae4e9}}
+b{{background:#eef4f6;border-radius:10px;text-align:center;padding:7px 0}}
+article:first-of-type b{{background:#ffe5a2;color:#694008}}
+strong:last-child{{font-size:20px;color:#096658}}
+small{{display:block;color:#526279;font-size:12px}}
+progress{{accent-color:#078674;height:8px;display:block;width:100%;margin-top:6px}}
+div{{min-width:0;overflow-wrap:anywhere}}
+section{{background:#fff3dc;color:#6a4014;border-radius:14px;padding:16px;font-size:14px}}
+ul{{padding-left:18px;margin:6px 0 0}}
+footer{{font-size:13px;color:#526279;margin:15px 4px}}
+</style>
+<main>
+<header><label>QUIZ RESULTS / {count} STUDENTS</label>
+<h1>Quiz leaderboard</h1><p>Each quiz counts equally. Only the best attempt counts.</p></header>
+{cards}
+<section><strong>Skipped results ({excluded})</strong><ul>{issues}</ul></section>
+<footer>Ties are listed alphabetically. CSV line numbers include the header.</footer>
+</main></html>
