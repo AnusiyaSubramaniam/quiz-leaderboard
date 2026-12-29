@@ -17,3 +17,7 @@ app.py fills template.html and escapes names before display. The output is a sna
 ## Assistance
 
 ChatGPT generated the implementation, tests and documentation and ran the tests. The data reproduces the supplied assessment example.
+
+## Windows and VS Code
+
+Open the folder containing app.py with File > Open Folder. Press Ctrl+Shift+B to run tests and then open the page using the included build task. For the manual method use Terminal > New Terminal and run the two commands above. If py is unavailable, use python instead. This project needs no VS Code extension. Rerun after saving edits. The sample tests expect the original CSV.

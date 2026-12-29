@@ -9,7 +9,9 @@ def show(value):
 
 
 def build():
+    # Step 1. Get the calculated results from scores.py.
     board, skipped = read_results()
+    # Step 2. Make one card for each student.
     cards = []
     for position, (name, average, quizzes) in enumerate(board, 1):
         details = " · ".join(f"{escape(q)} {show(p)}" for q, p in quizzes.items())
@@ -22,6 +24,7 @@ def build():
         f"<li>Line {line} · {escape(name)} / {escape(quiz)} — {escape(reason)}</li>"
         for line, name, quiz, reason in skipped
     )
+    # Step 3. Insert the results into the page and save it beside this script.
     template = Path(__file__).with_name("template.html").read_text(encoding="utf8")
     page = template.format(cards="".join(cards), issues=issues,
                            count=len(board), excluded=len(skipped))
@@ -31,4 +34,7 @@ def build():
 
 
 if __name__ == "__main__":
-    webbrowser.open(build().resolve().as_uri())
+    page = build().resolve()
+    print("Leaderboard ready. If the browser does not open, open this file:")
+    print(page)
+    webbrowser.open(page.as_uri())

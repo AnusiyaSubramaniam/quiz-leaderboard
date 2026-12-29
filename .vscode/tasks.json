@@ -1,0 +1,23 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Test and open leaderboard",
+      "type": "process",
+      "command": "python3",
+      "windows": {"command": "py"},
+      "args": ["app.py"],
+      "dependsOn": "Run quiz tests",
+      "group": {"kind": "build", "isDefault": true},
+      "problemMatcher": []
+    },
+    {
+      "label": "Run quiz tests",
+      "type": "process",
+      "command": "python3",
+      "windows": {"command": "py"},
+      "args": ["-m", "unittest", "-v"],
+      "problemMatcher": []
+    }
+  ]
+}
